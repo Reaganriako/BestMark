@@ -1,25 +1,27 @@
-import logo from './logo.svg';
-import './App.css';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import HomePage from './pages/HomePage';
+import ServicesPage from './pages/Services';
+import AboutPage from './pages/Aboutus';
+import PortfolioPage from './pages/Portfolio';
+import ContactPage from './pages/Contact';
+import Footer from './components/Footer';
 
-function App() {
+// Add more routes here as you build more pages
+export default function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+      <Navbar />
+      <Routes>
+        <Route path="/"          element={<HomePage />} />
+        <Route path="/services"  element={<ServicesPage />} />
+        <Route path="/about"     element={<AboutPage />} />
+        <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/contact"   element={<ContactPage />} /> 
+        {/* Catch-all: redirect unknown paths back to home */}
+        <Route path="*"          element={<Navigate to="/" replace />} />
+      </Routes>
+      <Footer />
     </div>
   );
 }
-
-export default App;
